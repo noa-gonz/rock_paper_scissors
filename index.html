@@ -6,9 +6,9 @@
     <title>Document</title>
 </head>
 <body>
-    <button>rock</button>
-    <button>paper</button>
-    <button>scissor</button>
+    <button>Rock</button>
+    <button>Paper</button>
+    <button>Scissor</button>
 </body>
 <script>
     function getComputerChoice() {
@@ -23,12 +23,13 @@
     };
     };
 
-    function getHumanChoice() {
-        return prompt('Pick' );
-    };
 
-    function playRound(humanChoice, computerChoice) {
-        const humanChoiceCaseInsensitive = humanChoice.toLowerCase();
+    function playGame() {
+        let humanScore = 0;
+        let computerScore = 0;
+        let computerSelection = getComputerChoice();
+        console.log(this.innerText.toLowerCase());
+        // const humanChoiceCaseInsensitive = humanChoice.toLowerCase();
         if (humanChoiceCaseInsensitive == 'paper' && computerChoice == 'rock') {
             console.log('paper vs rock! +1 to human!');
             humanScore++;
@@ -52,17 +53,6 @@
         }
     };
 
-    function playGame() {
-        for (i = 4; i >= 0; i--){
-            playRound(getHumanChoice(), getComputerChoice());
-        };
-        (humanScore > computerScore) ? console.log('Human Wins!'): 
-        (humanScore < computerScore) ? console.log('Computer Wins!'):
-        console.log('Draw!');
-    };
-
-    let humanScore = 0;
-    let computerScore = 0;
     const btn = document.querySelectorAll('button');
     btn.forEach(button => button.addEventListener('click', playGame));
 </script>
