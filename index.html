@@ -63,7 +63,8 @@
 
     let humanScore = 0;
     let computerScore = 0;
-    playGame();
+    const btn = document.querySelectorAll('button');
+    btn.forEach(button => button.addEventListener('click', playGame));
 </script>
 
 </html>
