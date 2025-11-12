@@ -12,15 +12,15 @@
 </body>
 <script>
     function getComputerChoice() {
-    const randomInRange = Math.floor((Math.random() * 3));
-    switch (randomInRange) {
-        case 0:
-           return 'rock';
-        case 1:
-           return 'paper';
-        case 2:
-           return 'scissor';
-    };
+        const randomInRange = Math.floor((Math.random() * 3));
+        switch (randomInRange) {
+            case 0:
+            return 'rock';
+            case 1:
+            return 'paper';
+            case 2:
+            return 'scissor';
+        };
     };
 
 
@@ -28,24 +28,24 @@
         let humanScore = 0;
         let computerScore = 0;
         let computerSelection = getComputerChoice();
-        console.log(this.innerText.toLowerCase());
-        // const humanChoiceCaseInsensitive = humanChoice.toLowerCase();
-        if (humanChoiceCaseInsensitive == 'paper' && computerChoice == 'rock') {
+        let playerSelection = this.innerText.toLowerCase();
+
+        if (playerSelection == 'paper' && computerSelection == 'rock') {
             console.log('paper vs rock! +1 to human!');
             humanScore++;
-        } else if (humanChoiceCaseInsensitive == 'paper' && computerChoice == 'scissor') {
+        } else if (playerSelection == 'paper' && computerSelection == 'scissor') {
             console.log('paper vs scissor! +1 to computer!');
             computerScore++;
-        } else if (humanChoiceCaseInsensitive == 'rock' && computerChoice == 'paper') {
+        } else if (playerSelection == 'rock' && computerSelection == 'paper') {
             console.log('rock vs paper! +1 to computer!');
             computerScore++;
-        } else if (humanChoiceCaseInsensitive == 'rock' && computerChoice == 'scissor') {
+        } else if (playerSelection == 'rock' && computerSelection == 'scissor') {
             console.log('rock vs scissor! +1 to human!');
             humanScore++;
-        } else if (humanChoiceCaseInsensitive == 'scissor' && computerChoice == 'rock') {
+        } else if (playerSelection == 'scissor' && computerSelection == 'rock') {
             console.log('scissor vs rock! +1 to computer!');
             computerScore++;
-        } else if (humanChoiceCaseInsensitive == 'scissor' && computerChoice == 'paper') {
+        } else if (playerSelection == 'scissor' && computerSelection == 'paper') {
             console.log('scissor vs paper! +1 to human!');
             humanScore++;
         } else {
