@@ -11,6 +11,7 @@
     <button>Scissor</button>
     <div class="player"></div>
     <div class="computer"></div>
+    <div class="result"></div>
 </body>
 <script>
     function getComputerChoice() {
@@ -32,31 +33,33 @@
         let playerSelection = this.innerText.toLowerCase();
 
         if (playerSelection == 'paper' && computerSelection == 'rock') {
-            console.log('paper vs rock! +1 to human!');
+            result.textContent = 'paper vs rock! +1 to human!';
             playerScoreCard.textContent = ++playerScore;
         } else if (playerSelection == 'paper' && computerSelection == 'scissor') {
-            console.log('paper vs scissor! +1 to computer!');
+            result.textContent = 'paper vs scissor! +1 to computer!';
             compScoreCard.textContent = ++computerScore;
         } else if (playerSelection == 'rock' && computerSelection == 'paper') {
-            console.log('rock vs paper! +1 to computer!');
+            result.textContent = 'rock vs paper! +1 to computer!';
             compScoreCard.textContent = ++computerScore;
         } else if (playerSelection == 'rock' && computerSelection == 'scissor') {
-            console.log('rock vs scissor! +1 to human!');
+            result.textContent = 'rock vs scissor! +1 to human!';
             playerScoreCard.textContent = ++playerScore;
         } else if (playerSelection == 'scissor' && computerSelection == 'rock') {
-            console.log('scissor vs rock! +1 to computer!');
+            result.textContent = 'scissor vs rock! +1 to computer!';
             compScoreCard.textContent = ++computerScore;
         } else if (playerSelection == 'scissor' && computerSelection == 'paper') {
-            console.log('scissor vs paper! +1 to human!');
+            result.textContent = 'scissor vs paper! +1 to human!';
             playerScoreCard.textContent = ++playerScore;
         } else {
-            console.log('Its a tie!');
+            result.textContent = 'Its a tie!';
         }
     };
 
     const btn = document.querySelectorAll('button');
     const playerScoreCard = document.querySelector('.player');
     const compScoreCard = document.querySelector('.computer');
+    const result = document.querySelector('.result');
+
 
     btn.forEach(button => button.addEventListener('click', playGame));
 </script>
