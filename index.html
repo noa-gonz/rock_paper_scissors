@@ -9,8 +9,8 @@
     <button>Rock</button>
     <button>Paper</button>
     <button>Scissor</button>
-    <div class="player"></div>
-    <div class="computer"></div>
+    <div class="player">Player: 0</div>
+    <div class="computer">Computer: 0</div>
     <div class="result"></div>
 </body>
 <script>
@@ -27,31 +27,38 @@
     };
 
     function playGame() {
-        let computerSelection = getComputerChoice();
-        let playerSelection = this.innerText.toLowerCase();
-
-        if (playerSelection == 'paper' && computerSelection == 'rock') {
-            result.textContent = 'paper vs rock! +1 to human!';
-            playerScoreCard.textContent = `Player: ${++playerScore}`;
-        } else if (playerSelection == 'paper' && computerSelection == 'scissor') {
-            result.textContent = 'paper vs scissor! +1 to computer!';
-            compScoreCard.textContent = `Computer: ${++computerScore}`;
-        } else if (playerSelection == 'rock' && computerSelection == 'paper') {
-            result.textContent = 'rock vs paper! +1 to computer!';
-            compScoreCard.textContent = `Computer: ${++computerScore}`;
-        } else if (playerSelection == 'rock' && computerSelection == 'scissor') {
-            result.textContent = 'rock vs scissor! +1 to human!';
-            playerScoreCard.textContent = `Player: ${++playerScore}`;
-        } else if (playerSelection == 'scissor' && computerSelection == 'rock') {
-            result.textContent = 'scissor vs rock! +1 to computer!';
-            compScoreCard.textContent = `Computer: ${++computerScore}`;
-        } else if (playerSelection == 'scissor' && computerSelection == 'paper') {
-            result.textContent = 'scissor vs paper! +1 to human!';
-            playerScoreCard.textContent = `Player: ${++playerScore}`;
+        if (playerScore == 5) {
+            alert("Player Wins!");
+        } else if (computerScore == 5) {
+            alert("Computer Wins!");
         } else {
+            let computerSelection = getComputerChoice();
+            let playerSelection = this.innerText.toLowerCase();
+
+            if (playerSelection == 'paper' && computerSelection == 'rock') {
+                result.textContent = 'paper vs rock! +1 to human!';
+                playerScoreCard.textContent = `Player: ${++playerScore}`;
+            } else if (playerSelection == 'paper' && computerSelection == 'scissor') {
+                result.textContent = 'paper vs scissor! +1 to computer!';
+                compScoreCard.textContent = `Computer: ${++computerScore}`;
+            } else if (playerSelection == 'rock' && computerSelection == 'paper') {
+                result.textContent = 'rock vs paper! +1 to computer!';
+                compScoreCard.textContent = `Computer: ${++computerScore}`;
+            } else if (playerSelection == 'rock' && computerSelection == 'scissor') {
+                result.textContent = 'rock vs scissor! +1 to human!';
+                playerScoreCard.textContent = `Player: ${++playerScore}`;
+            } else if (playerSelection == 'scissor' && computerSelection == 'rock') {
+                result.textContent = 'scissor vs rock! +1 to computer!';
+                compScoreCard.textContent = `Computer: ${++computerScore}`;
+            } else if (playerSelection == 'scissor' && computerSelection == 'paper') {
+                result.textContent = 'scissor vs paper! +1 to human!';
+                playerScoreCard.textContent = `Player: ${++playerScore}`;
+            } else {
             result.textContent = 'Its a tie!';
-        }
+            }
+        }   
     };
+
 
     const btn = document.querySelectorAll('button');
     const playerScoreCard = document.querySelector('.player');
